@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FuturePath | Engineering Career Explorer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fc;
+    color: #18243d;
+}
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #55d5f5;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #55d5f5;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b35, #285a9e);
+    color: white;
+    text-align: center;
+    padding: 90px 8%;
+}
+
+.hero h1 {
+    font-size: 46px;
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #55d5f5;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 22px auto;
+    line-height: 1.7;
+    color: #dce8ff;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #55d5f5;
+    color: #101b35;
+    padding: 14px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 75px;
+    padding: 30px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h2 {
+    color: #285a9e;
+}
+
+.stat p {
+    color: #68758a;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #68758a;
+    line-height: 1.6;
+}
+
+.search-area {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccd5e5;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-buttons button {
+    padding: 10px 18px;
+    border: 1px solid #285a9e;
+    color: #285a9e;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: #285a9e;
+    color: white;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e4e9f2;
+    box-shadow: 0 5px 18px rgba(20,40,80,.06);
+    transition: .3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(20,40,80,.12);
+}
+
+.course-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    margin-bottom: 10px;
+    color: #1c3768;
+}
+
+.course-card p {
+    color: #68758a;
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.course-card button {
+    margin-top: 18px;
+    background: #285a9e;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.course-card button:hover {
+    background: #172f5c;
+}
+
+#details {
+    display: none;
+    background: white;
+    min-height: 450px;
+}
+
+.back-btn {
+    background: #e9effb;
+    color: #285a9e;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.detail-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    color: #68758a;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.tabs button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #e9effb;
+    color: #285a9e;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #285a9e;
+    color: white;
+}
+
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.option-card {
+    background: #f5f7fc;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e0e7f5;
+}
+
+.option-card h3 {
+    color: #234c85;
+    margin-bottom: 12px;
+}
+
+.option-card p {
+    color: #59677d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.option-card button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #285a9e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.info-box {
+    background: #f5f7fc;
+    border-left: 4px solid #285a9e;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.info-box h3 {
+    margin-bottom: 12px;
+    color: #234c85;
+}
+
+.info-box p {
+    color: #59677d;
+    margin-bottom: 10px;
+}
+
+.about {
+    background: #eaf0fb;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #59677d;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    color: #c8d5eb;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Future<span>Path.</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Branches</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Discover Your Future in <span>Engineering</span></h1>
+    <p>
+        Confused about which engineering branch to choose?
+        Explore engineering subjects, understand real-world applications
+        and discover career opportunities in one place.
+    </p>
+    <a href="#courses" class="main-btn">Explore Branches →</a>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <h2>12+</h2>
+        <p>Engineering Branches</p>
+    </div>
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Learning Topics</p>
+    </div>
+    <div class="stat">
+        <h2>30+</h2>
+        <p>Career Opportunities</p>
+    </div>
+</div>
+
+<section id="courses">
+    <div class="section-heading">
+        <h2>Explore Engineering Branches</h2>
+        <p>Choose a branch to explore its subjects and career opportunities.</p>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="searchInput"
+        placeholder="Search branches...">
+    </div>
+
+    <div class="filter-buttons">
+        <button class="active" onclick="filterCourses('All',this)">All</button>
+        <button onclick="filterCourses('Computer',this)">Computer</button>
+        <button onclick="filterCourses('Core',this)">Core Engineering</button>
+        <button onclick="filterCourses('Electronics',this)">Electronics</button>
+    </div>
+
+    <div class="course-grid" id="courseGrid"></div>
+</section>
+
+<section id="details">
+    <button class="back-btn" onclick="goBack()">← Back to Branches</button>
+    <h2 class="detail-title" id="branchTitle"></h2>
+    <p class="detail-description" id="branchDescription"></p>
+
+    <div class="tabs">
+        <button class="active" id="subjectTab"
+        onclick="showTab('subjects')">Main Subjects</button>
+
+        <button id="careerTab"
+        onclick="showTab('careers')">Career Opportunities</button>
+    </div>
+
+    <div class="option-grid" id="optionGrid"></div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-heading">
+        <h2>About FuturePath</h2>
+    </div>
+    <p>
+        FuturePath is a student-friendly engineering career exploration
+        platform. Our goal is to help students understand different
+        engineering branches, their subjects, practical applications
+        and career possibilities before choosing a course.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">Future<span>Path.</span></div>
+    <br>
+    <p>Explore Today. Build Tomorrow.</p>
+    <br>
+    <p>© 2026 FuturePath. Student Career Explorer.</p>
+</footer>
+
+<script>
+
+const courses = [
+{
+name:"Computer Science Engineering",
+short:"CSE",
+icon:"💻",
+category:"Computer",
+description:"Learn programming, software development, algorithms and computer systems.",
+subjects:[
+["Programming in C","Learn how to write computer programs using the C language.","Used in operating systems, embedded systems and programming foundations.","A calculator program or a student marks program."],
+["Data Structures","Learn how to organize and manage data efficiently.","Used in search engines, databases and applications.","A contact list that stores and searches names."],
+["Database Management Systems","Learn how data is stored, organized and retrieved.","Used in banking, hospitals and websites.","A college database storing student records."],
+["Operating Systems","Understand how computers manage hardware and software.","Used in computers, laptops and servers.","Windows and Linux operating systems."],
+["Computer Networks","Learn how computers communicate with each other.","Used in the internet, Wi-Fi and communication systems.","Sending a message over the internet."]
+],
+careers:[
+["Software Developer","Build software applications and websites.","Programming, problem-solving, Java, Python."],
+["Web Developer","Create and maintain websites.","HTML, CSS, JavaScript."],
+["Data Analyst","Study data and find useful information.","Python, SQL, Excel, statistics."],
+["Cybersecurity Analyst","Help protect computer systems and information.","Networking, security concepts, problem-solving."],
+["Cloud Engineer","Work with online computing infrastructure.","Cloud concepts, Linux, networking."]
+]
+},
+{
+name:"Artificial Intelligence and Data Science",
+short:"AI & DS",
+icon:"🤖",
+category:"Computer",
+description:"Explore artificial intelligence, data analysis, machine learning and intelligent systems.",
+subjects:[
+["Python Programming","Learn a popular language used in data science and AI.","Used in automation, data analysis and AI applications.","A Python program that analyses student marks."],
+["Machine Learning","Learn how computers identify patterns from data.","Used in recommendations and prediction systems.","A movie recommendation system."],
+["Statistics","Understand data, probability and numerical patterns.","Used in research, prediction and business decisions.","Finding the average marks of a class."],
+["Data Mining","Discover useful patterns from large datasets.","Used in customer analysis and fraud detection.","Finding frequently purchased products."],
+["Deep Learning","Study advanced learning methods inspired by neural networks.","Used in image recognition and speech systems.","Recognizing objects in photographs."]
+],
+careers:[
+["Data Scientist","Analyse data and build predictive models.","Python, statistics, machine learning."],
+["Data Analyst","Prepare reports and identify trends in data.","SQL, Excel, Python, visualization."],
+["Machine Learning Engineer","Develop systems that learn from data.","Python, ML, mathematics."],
+["AI Engineer","Develop intelligent software applications.","Python, AI concepts, machine learning."],
+["Business Analyst","Use information to support business decisions.","Communication, Excel, SQL."]
+]
+},
+{
+name:"Artificial Intelligence and Machine Learning",
+short:"AI & ML",
+icon:"🧠",
+category:"Computer",
+description:"Understand how machines learn, recognize patterns and perform intelligent tasks.",
+subjects:[
+["Artificial Intelligence","Study systems that perform tasks requiring intelligent decisions.","Used in virtual assistants and smart applications.","A chatbot answering common questions."],
+["Machine Learning","Teach computers to learn patterns from examples.","Used in recommendations and prediction.","Predicting house prices from previous data."],
+["Neural Networks","Learn computational models inspired by connected neurons.","Used in image and speech recognition.","Recognizing handwritten digits."],
+["Natural Language Processing","Understand how computers process human language.","Used in translation and chatbots.","A system that identifies the language of a sentence."],
+["Computer Vision","Teach computers to understand images and videos.","Used in medical imaging and object recognition.","Identifying objects in a photo."]
+],
+careers:[
+["AI Developer","Create applications with intelligent features.","Python, AI, APIs."],
+["ML Engineer","Build and improve machine learning models.","Python, statistics, ML."],
+["Computer Vision Engineer","Develop image and video understanding systems.","Python, image processing."],
+["NLP Engineer","Build applications that process human language.","Python, NLP, machine learning."]
+]
+},
+{
+name:"Information Technology",
+short:"IT",
+icon:"🌐",
+category:"Computer",
+description:"Focus on information systems, software, networking and technology services.",
+subjects:[
+["Web Technologies","Learn how websites and web applications work.","Used in online shopping and education websites.","Creating a personal portfolio website."],
+["Database Systems","Learn to store and manage information.","Used in banking and business applications.","A library book management system."],
+["Networking","Understand communication between computers.","Used in offices, internet and data centers.","Connecting computers through Wi-Fi."],
+["Software Engineering","Learn how software is planned and developed.","Used in professional software projects.","Developing a college attendance application."],
+["Information Security","Learn how information and systems are protected.","Used in websites, companies and banks.","Protecting a user account with secure authentication."]
+],
+careers:[
+["IT Support Engineer","Help users solve technology problems.","Troubleshooting, operating systems, networking."],
+["Full Stack Developer","Develop both frontend and backend applications.","HTML, CSS, JavaScript, backend skills."],
+["System Administrator","Maintain computer systems and servers.","Linux, networking, system management."],
+["Network Engineer","Maintain and manage computer networks.","Networking, troubleshooting."],
+["QA Tester","Check software quality and identify issues.","Testing, attention to detail."]
+]
+},
+{
+name:"Electronics and Communication Engineering",
+short:"ECE",
+icon:"📡",
+category:"Electronics",
+description:"Study electronic circuits, communication systems, signals and embedded technology.",
+subjects:[
+["Electronic Devices","Understand components used in electronic circuits.","Used in phones, computers and electronic equipment.","A transistor used as a switch."],
+["Digital Electronics","Learn digital circuits and logic operations.","Used in processors and digital devices.","A digital calculator."],
+["Signals and Systems","Study how signals are represented and processed.","Used in communication and audio systems.","Processing a sound signal."],
+["Communication Systems","Understand how information is transmitted.","Used in mobile networks and satellites.","A mobile phone call."],
+["Microprocessors","Learn how processors work with instructions and data.","Used in computers and embedded devices.","A microprocessor controlling a device."]
+],
+careers:[
+["Embedded Systems Engineer","Develop software and hardware-based systems.","C, microcontrollers, electronics."],
+["VLSI Engineer","Work on integrated circuit design.","Digital electronics, semiconductor concepts."],
+["Telecom Engineer","Work with communication networks.","Communication systems, networking."],
+["Electronics Engineer","Design and test electronic systems.","Circuits, electronics, testing."]
+]
+},
+{
+name:"Electrical and Electronics Engineering",
+short:"EEE",
+icon:"⚡",
+category:"Electronics",
+description:"Learn electrical power systems, machines, circuits and energy technologies.",
+subjects:[
+["Electrical Machines","Study motors, generators and transformers.","Used in factories and power systems.","An electric motor in a machine."],
+["Power Systems","Understand generation and distribution of electricity.","Used in power stations and electricity grids.","Electricity supply to homes."],
+["Control Systems","Learn how systems are controlled automatically.","Used in industrial automation.","Automatic temperature control."],
+["Power Electronics","Study electronic systems that control electrical power.","Used in electric vehicles and power supplies.","A power converter."],
+["Circuit Theory","Understand electrical circuits and their behaviour.","Used in electrical and electronic devices.","A simple LED circuit."]
+],
+careers:[
+["Electrical Engineer","Design and maintain electrical systems.","Electrical circuits, machines."],
+["Power Systems Engineer","Work with electricity generation and distribution.","Power systems, electrical engineering."],
+["Control Engineer","Develop automatic control systems.","Control systems, programming."],
+["EV Engineer","Work with electric vehicle technologies.","Electrical systems, batteries, electronics."]
+]
+},
+{
+name:"Mechanical Engineering",
+short:"MECH",
+icon:"⚙️",
+category:"Core",
+description:"Explore machines, manufacturing, mechanics, materials and product design.",
+subjects:[
+["Engineering Mechanics","Study forces and motion.","Used in machine and structure design.","Understanding forces acting on a bridge."],
+["Thermodynamics","Study heat, energy and their conversion.","Used in engines and power plants.","Understanding how a car engine produces power."],
+["Manufacturing Technology","Learn how products are manufactured.","Used in factories and production industries.","Manufacturing a metal component."],
+["Machine Design","Learn to design mechanical components.","Used in machines and automobiles.","Designing a gear system."],
+["Fluid Mechanics","Study liquids and gases in motion.","Used in pipelines and pumps.","Water flowing through a pipe."]
+],
+careers:[
+["Mechanical Design Engineer","Design machine components and products.","CAD, mechanics, design."],
+["Automotive Engineer","Work on vehicle design and systems.","Automobile engineering, mechanics."],
+["Production Engineer","Improve manufacturing processes.","Manufacturing, quality control."],
+["Maintenance Engineer","Maintain and troubleshoot machines.","Mechanical systems, problem-solving."]
+]
+},
+{
+name:"Civil Engineering",
+short:"CIVIL",
+icon:"🏗️",
+category:"Core",
+description:"Study buildings, roads, bridges, construction and infrastructure development.",
+subjects:[
+["Structural Engineering","Study the strength and behaviour of structures.","Used in buildings and bridges.","Designing a building structure."],
+["Geotechnical Engineering","Study soil and its engineering properties.","Used in foundations and construction.","Testing soil before building a house."],
+["Transportation Engineering","Study roads and transportation systems.","Used in highways and traffic planning.","Planning a road network."],
+["Surveying","Learn how to measure land and positions.","Used in construction and mapping.","Measuring a plot of land."],
+["Environmental Engineering","Study ways to protect the environment.","Used in water treatment and waste management.","Designing a wastewater treatment system."]
+],
+careers:[
+["Site Engineer","Supervise construction work at sites.","Construction, surveying, communication."],
+["Structural Engineer","Analyse and design structures.","Structural analysis, design tools."],
+["Quantity Surveyor","Estimate construction costs and quantities.","Estimation, mathematics."],
+["Planning Engineer","Plan construction schedules and resources.","Planning, project management."]
+]
+},
+{
+name:"Aerospace Engineering",
+short:"AERO",
+icon:"✈️",
+category:"Core",
+description:"Explore aircraft, spacecraft, flight mechanics and aerospace technologies.",
+subjects:[
+["Aerodynamics","Study how air flows around objects.","Used in aircraft and vehicle design.","Understanding how an aircraft wing produces lift."],
+["Flight Mechanics","Study aircraft motion and stability.","Used in aircraft design and flight analysis.","Understanding an aircraft turning."],
+["Propulsion","Study systems that produce thrust.","Used in aircraft and spacecraft.","Understanding jet engine operation."],
+["Aerospace Structures","Study aircraft and spacecraft structures.","Used in aircraft manufacturing.","Designing a lightweight aircraft structure."]
+],
+careers:[
+["Aerospace Engineer","Work on aircraft and spacecraft systems.","Aerodynamics, design, mathematics."],
+["Aircraft Design Engineer","Help design aircraft components.","CAD, mechanics, aerodynamics."],
+["Flight Test Engineer","Evaluate aircraft performance and systems.","Testing, analysis, engineering."]
+]
+},
+{
+name:"Chemical Engineering",
+short:"CHEM",
+icon:"🧪",
+category:"Core",
+description:"Learn chemical processes, industrial production and material transformation.",
+subjects:[
+["Chemical Process Principles","Understand material and energy balances.","Used in industrial production.","Calculating materials needed for a process."],
+["Heat Transfer","Study how heat moves between materials.","Used in boilers and heat exchangers.","Heating water in an industrial system."],
+["Mass Transfer","Study movement of substances between phases.","Used in separation processes.","Separating components in a mixture."],
+["Process Control","Learn how industrial processes are monitored.","Used in chemical plants.","Controlling temperature in a reactor."]
+],
+careers:[
+["Process Engineer","Improve industrial production processes.","Process design, mathematics."],
+["Chemical Engineer","Develop and manage chemical processes.","Chemistry, process engineering."],
+["Quality Control Engineer","Check product quality and standards.","Testing, analysis, documentation."]
+]
+},
+{
+name:"Biotechnology",
+short:"BIOTECH",
+icon:"🧬",
+category:"Core",
+description:"Combine biology and technology to develop useful products and processes.",
+subjects:[
+["Genetics","Study genes and inheritance.","Used in biological research.","Studying inherited traits."],
+["Microbiology","Study microorganisms.","Used in food and pharmaceutical industries.","Understanding useful bacteria."],
+["Biochemistry","Study chemical processes in living organisms.","Used in medical and biological research.","Studying enzymes."],
+["Bioprocess Engineering","Study processes using living cells and organisms.","Used in biotechnology production.","Producing useful substances using microorganisms."]
+],
+careers:[
+["Biotechnologist","Work on biological research and applications.","Biology, laboratory skills."],
+["Research Assistant","Support scientific experiments and research.","Research methods, documentation."],
+["Quality Analyst","Check quality in biotechnology products.","Testing, laboratory techniques."]
+]
+},
+{
+name:"Automobile Engineering",
+short:"AUTO",
+icon:"🚗",
+category:"Core",
+description:"Explore vehicle design, engines, automotive systems and modern mobility.",
+subjects:[
+["Automotive Engines","Study vehicle engine systems.","Used in cars and other vehicles.","Understanding how a petrol engine works."],
+["Vehicle Dynamics","Study vehicle motion and stability.","Used in vehicle design and safety.","Understanding how a car behaves while turning."],
+["Automotive Electronics","Study electronic systems in vehicles.","Used in modern cars.","Electronic braking systems."],
+["Automotive Design","Learn vehicle component and system design.","Used in vehicle manufacturing.","Designing a vehicle component."]
+],
+careers:[
+["Automotive Engineer","Work on vehicle systems and development.","Mechanical knowledge, vehicle systems."],
+["Vehicle Design Engineer","Design vehicle parts and components.","CAD, design."],
+["EV Engineer","Work on electric vehicle systems.","Electrical systems, batteries."]
+]
+},
+{
+name:"Mining Engineering",
+short:"MINING",
+icon:"⛏️",
+category:"Core",
+description:"Study mineral resources, mining operations and safe extraction methods.",
+subjects:[
+["Mine Surveying","Measure and map mining areas.","Used in mining planning.","Mapping an underground mine."],
+["Rock Mechanics","Study the behaviour of rocks.","Used in tunnels and mines.","Understanding rock stability."],
+["Mineral Processing","Learn how minerals are separated and processed.","Used in mineral industries.","Separating useful minerals from ore."]
+],
+careers:[
+["Mining Engineer","Plan and manage mining operations.","Mining methods, safety."],
+["Mine Planning Engineer","Help plan mining activities.","Surveying, planning."],
+["Geotechnical Engineer","Study ground and rock stability.","Geology, rock mechanics."]
+]
+}
+];
+
+let selectedCourse = null;
+let currentFilter = "All";
+let currentTab = "subjects";
+
+function renderCourses(list) {
+    const grid = document.getElementById("courseGrid");
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+        grid.innerHTML = "<p>No branches found. Try another search.</p>";
+        return;
+    }
+
+    list.forEach(course => {
+        grid.innerHTML += `
+            <div class="course-card">
+                <div class="course-icon">${course.icon}</div>
+                <h3>${course.name}</h3>
+                <p>${course.description}</p>
+                <button onclick="openCourse('${course.short}')">
+                    Explore Branch →
+                </button>
+            </div>
+        `;
+    });
+}
+
+function filterCourses(category, button) {
+    currentFilter = category;
+
+    document.querySelectorAll(".filter-buttons button")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    searchCourses();
+}
+
+function searchCourses() {
+    const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    const filtered = courses.filter(course => {
+        const matchesSearch =
+            course.name.toLowerCase().includes(search) ||
+            course.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            currentFilter === "All" ||
+            course.category === currentFilter;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    renderCourses(filtered);
+}
+
+document.getElementById("searchInput")
+.addEventListener("input", searchCourses);
+
+function openCourse(shortName) {
+    selectedCourse = courses.find(c => c.short === shortName);
+
+    document.getElementById("courses").style.display = "none";
+    document.getElementById("details").style.display = "block";
+
+    document.getElementById("branchTitle").innerText =
+        selectedCourse.icon + " " + selectedCourse.name;
+
+    document.getElementById("branchDescription").innerText =
+        selectedCourse.description;
+
+    showTab("subjects");
+
+    document.getElementById("details").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showTab(tab) {
+    currentTab = tab;
+
+    document.getElementById("subjectTab")
+    .classList.toggle("active", tab === "subjects");
+
+    document.getElementById("careerTab")
+    .classList.toggle("active", tab === "careers");
+
+    const grid = document.getElementById("optionGrid");
+    grid.innerHTML = "";
+
+    if (tab === "subjects") {
+        selectedCourse.subjects.forEach((subject, index) => {
+            grid.innerHTML += `
+                <div class="option-card">
+                    <h3>📘 ${subject[0]}</h3>
+                    <p>${subject[1]}</p>
+                    <button onclick="showSubject(${index})">
+                        Learn More →
+                    </button>
+                </div>
+            `;
+        });
+    } else {
+        selectedCourse.careers.forEach((career, index) => {
+            grid.innerHTML += `
+                <div class="option-card">
+                    <h3>💼 ${career[0]}</h3>
+                    <p>${career[1]}</p>
+                    <button onclick="showCareer(${index})">
+                        Explore Job →
+                    </button>
+                </div>
+            `;
+        });
+    }
+}
+
+function showSubject(index) {
+    const subject = selectedCourse.subjects[index];
+
+    document.getElementById("optionGrid").innerHTML = `
+        <div class="info-box">
+            <h3>📘 ${subject[0]}</h3>
+
+            <p><strong>What is it?</strong><br>
+            ${subject[1]}</p>
+
+            <p><strong>Where is it used?</strong><br>
+            ${subject[2]}</p>
+
+            <p><strong>Real-life example:</strong><br>
+            ${subject[3]}</p>
+
+            <button class="back-btn" onclick="showTab('subjects')">
+                ← Back to Subjects
+            </button>
+        </div>
+    `;
+}
+
+function showCareer(index) {
+    const career = selectedCourse.careers[index];
+
+    document.getElementById("optionGrid").innerHTML = `
+        <div class="info-box">
+            <h3>💼 ${career[0]}</h3>
+
+            <p><strong>What does this professional do?</strong><br>
+            ${career[1]}</p>
+
+            <p><strong>Useful Skills:</strong><br>
+            ${career[2]}</p>
+
+            <p><strong>Related Branch:</strong><br>
+            ${selectedCourse.name}</p>
+
+            <button class="back-btn" onclick="showTab('careers')">
+                ← Back to Careers
+            </button>
+        </div>
+    `;
+}
+
+function goBack() {
+    document.getElementById("details").style.display = "none";
+    document.getElementById("courses").style.display = "block";
+
+    document.getElementById("courses").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+renderCourses(courses);
+
+</script>
+
+</body>
+</html>
